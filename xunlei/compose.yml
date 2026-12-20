@@ -17,5 +17,5 @@ services:
     volumes:
       - ./data:/xunlei/data
       - ./cache:/xunlei/var/packages/pan-xunlei-com
-      - ${DOWNLOAD}:/xunlei/downloads
+      - /mnt/backup/xunlei:/xunlei/downloads
       - /etc/localtime:/etc/localtime
