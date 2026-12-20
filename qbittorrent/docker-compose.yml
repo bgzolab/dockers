@@ -12,7 +12,7 @@ services:
 
     volumes:
       - ./config:/config
-      - ${VIDEOS}/Bangumi:/downloads
+      - /mnt/backup/bangumi:/downloads
       - /etc/localtime:/etc/localtime
 
     ports:
