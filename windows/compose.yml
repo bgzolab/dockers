@@ -21,8 +21,5 @@ services:
     volumes:
       - ./windows:/storage
       - ./shared:/shared/linux
-      - /mnt/win/:/shared/win-old # 旧 Windows
-      # - /dev/nvme0n1p3:/disk2 # 数据盘
-      - /dev/nvme0n1:/disk2 # 数据盘
     restart: always
     stop_grace_period: 2m
