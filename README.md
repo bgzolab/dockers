@@ -34,6 +34,7 @@
 | `8020` | [windows](https://github.com/dockur/windows) | Windows 11 VM in Docker | [↗](http://192.168.31.20:8020) |
 | `8021` | [yacd](https://github.com/haishanh/yacd) | Yet Another Clash Dashboard | [↗](http://192.168.31.20:8021) |
 | `8022` | [douyin-chat-export](https://github.com/TeamBreakerr/douyin-chat-export) | Export Douyin chat history and browse it locally | [↗](http://192.168.31.20:8022) |
+| `8023` | [baidunetdisk](https://github.com/gshang2017/docker) | Baidu Netdisk desktop client with web/VNC access | [↗](http://192.168.31.20:8023) |
 | `8096` | [jellyfin](https://github.com/jellyfin/jellyfin) | The Free Software Media System | [↗](http://192.168.31.20:8096) |
 
 <!-- END NAV -->
@@ -83,7 +84,7 @@ services:
    - 新服务取「当前最大号 + 1」，**不复用已退役的号**，避免旧书签误打到新服务。
    - 只改宿主机侧：`"80NN:<容器端口>"`，容器内端口不动。
    - 所有 `ports` 一律加引号；范围和 `/udp` 必须加。
-   - 当前已用 `8001-8021`，下一个 `8022`；`8096` 被 Jellyfin 固定占用，顺延到它时跳过。
+   - 当前已用 `8001-8023`，下一个 `8024`；`8096` 被 Jellyfin 固定占用，顺延到它时跳过。
    - Navigation 表由 `scripts/nav.py` 从 compose 生成，是唯一端口登记表；不要手动改表，改完 compose 跑一次脚本即可。
 
 改端口后要 `docker compose --env-file ../.env up -d` 重建容器，`restart` 不会重新分配端口。需要同步的外部 URL：

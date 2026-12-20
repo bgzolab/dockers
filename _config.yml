@@ -46,6 +46,7 @@ exclude:
   - alist/
   - archive-box/
   - audionotes/
+  - baidunetdisk/
   - code/
   - code-server/
   - docker/
