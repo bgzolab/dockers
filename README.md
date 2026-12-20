@@ -35,6 +35,7 @@
 | `8021` | [yacd](https://github.com/haishanh/yacd) | Yet Another Clash Dashboard | [↗](http://192.168.31.20:8021) |
 | `8022` | [douyin-chat-export](https://github.com/TeamBreakerr/douyin-chat-export) | Export Douyin chat history and browse it locally | [↗](http://192.168.31.20:8022) |
 | `8023` | [baidunetdisk](https://github.com/gshang2017/docker) | Baidu Netdisk desktop client with web/VNC access | [↗](http://192.168.31.20:8023) |
+| `8024` | [xunlei](https://github.com/cnk3x/xunlei) | Non-official Xunlei remote download service, extracted from the Synology package | [↗](http://192.168.31.20:8024) |
 | `8096` | [jellyfin](https://github.com/jellyfin/jellyfin) | The Free Software Media System | [↗](http://192.168.31.20:8096) |
 
 <!-- END NAV -->

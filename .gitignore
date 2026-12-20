@@ -108,3 +108,7 @@ telegram-to-rss/data
 
 # windows data
 windows/windows/
+
+# xunlei data
+xunlei/data
+xunlei/cache

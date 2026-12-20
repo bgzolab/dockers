@@ -1,0 +1,21 @@
+# Non-official Xunlei remote download service, extracted from the Synology package
+# https://github.com/cnk3x/xunlei
+services:
+  xunlei:
+    image: cnk3x/xunlei:4.0.0-beta
+    container_name: xunlei
+    restart: unless-stopped
+    hostname: xunlei
+    privileged: true
+    environment:
+      - TZ=Asia/Shanghai
+      - XL_UID=${PUID}
+      - XL_GID=${PGID}
+      - XL_DIR_DOWNLOAD=/xunlei/downloads
+    ports:
+      - "8024:2345"
+    volumes:
+      - ./data:/xunlei/data
+      - ./cache:/xunlei/var/packages/pan-xunlei-com
+      - ${DOWNLOAD}:/xunlei/downloads
+      - /etc/localtime:/etc/localtime
