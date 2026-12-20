@@ -21,7 +21,7 @@ services:
     volumes:
       - ./config:/config
       - /etc/localtime:/etc/localtime
-      - /home/bgzo/Downloads/motrix:/downloads
+      - /mnt/backup/motrix:/downloads
 
   motrix-web:
     container_name: motrix-web
@@ -34,4 +34,4 @@ services:
     volumes:
       - ./motrix-config:/app/config
       # You need to mount the same directory as aria2[-pro], otherwise the function of deleting files will not work
-      - /mnt:/downloads
+      - /mnt/backup/motrix:/downloads

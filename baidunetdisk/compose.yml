@@ -14,7 +14,7 @@ services:
       - "8023:5800"
     volumes:
       - ./data/config:/config
-      - ${DOWNLOAD}/baidunetdisk:/config/baidunetdiskdownload
+      - /mnt/backup/baidunetdisk:/config/baidunetdiskdownload
     environment:
       - TZ=Asia/Shanghai
       - USER_ID=${PUID}
