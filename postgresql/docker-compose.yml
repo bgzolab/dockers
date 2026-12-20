@@ -7,7 +7,7 @@ services:
 
   db:
     image: postgres:16
-    restart: always
+    restart: "no"
     # set shared memory limit when using docker-compose
     shm_size: 128mb
     # or set shared memory limit when deploy via swarm stack
@@ -24,6 +24,6 @@ services:
 
   adminer:
     image: adminer
-    restart: always
+    restart: "no"
     ports:
       - "8011:8080"
