@@ -18,13 +18,14 @@ services:
         # source: /mnt/c/Users/bGZo/Videos/NSFW
         # target: /NSFWV
       - type: bind
-        source: /home/bgzo/Videos/Bangumi
+        source: /mnt/backup/bangumi
         target: /Bangumi
-        read_only: true
       - type: bind
-        source: /mnt/hdd4t/nsfw/video
+        source: /mnt/hdd4t/videos
+        target: /HDD-VIDEOS
+      - type: bind
+        source: /mnt/hdd4t/nsfw/videos
         target: /HDD-NSFW-VIDEO
-        read_only: true
       # - type: bind
         # source: /mnt/c/Users/bGZo/Videos/Movie
         # target: /Movie
