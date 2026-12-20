@@ -205,6 +205,24 @@ Emby mount volume drive needs `w` permission, otherwise it not works. So some se
 chmod 777 -R $HOME/Music && chmod 777 -R $HOME/Videos
 ```
 
+### Proxies & Mirror
+
+现在大陆境内镜像比较扯淡：流量量一大就被被勒令倒闭，以前还有阿里云、校园网之类的公开可用的镜像，百花齐放，现在基本死完了[^mirror-rip]，只给自己用了；
+
+[^mirror-rip]: 死完的镜像可以参考前排 https://zhuanlan.zhihu.com/p/702129315, 基本都倒闭了
+
+或者自己用 CF 套一个[^cf-mirror]，当然速度跟现成的 MIRROR 差不多，唯一好处就是不用担心镜像被植入后门；
+
+[^cf-mirror]: https://www.v2ex.com/t/1049379
+
+现在大陆可用镜像主要就两个 `1panle` 和 `1ms.run`：
+
+- https://status.1panel.top/
+- https://cnb.cool/znb/hubproxy
+- https://github.com/SeanChang/xuanyuan_docker_proxy
+
+所以最省心的版本还是自己找个好点的代理，用代理直接拉吧，也别折腾了，量大了一样被搞，没几个厂商能承受的住添加流量费用的，所以不推荐。
+
 ## Git hooks
 
 ```shell
