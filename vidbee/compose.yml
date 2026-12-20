@@ -1,0 +1,36 @@
+# Video downloader with RSS subscriptions, subtitles and local transcription
+# https://github.com/nexmoe/VidBee
+services:
+  api:
+    image: ghcr.io/nexmoe/vidbee-api:latest
+    environment:
+      - VIDBEE_API_HOST=0.0.0.0
+      - VIDBEE_API_PORT=3100
+      - VIDBEE_DOWNLOAD_DIR=/data/downloads
+      - VIDBEE_DATA_DIR=/data/vidbee
+      - VIDBEE_HISTORY_STORE_PATH=/data/vidbee/vidbee.db
+      - TZ=${GENERIC_TIMEZONE}
+    volumes:
+      - /mnt/backup/vidbee:/data/downloads
+      - ./data/vidbee:/data/vidbee
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3100/health > /dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  web:
+    image: ghcr.io/nexmoe/vidbee-web:latest
+    environment:
+      - VIDBEE_API_URL_INTERNAL=http://api:3100
+      - VIDBEE_WEB_HOST=0.0.0.0
+      - VIDBEE_WEB_PORT=3000
+      - TZ=${GENERIC_TIMEZONE}
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8025:3000"
+    restart: unless-stopped
