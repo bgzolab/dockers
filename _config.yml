@@ -61,6 +61,7 @@ exclude:
   - qbittorrent/
   - qinglong/
   - readeck/
+  - rsshub/
   - rss-reader/
   - rsstt/
   - scripts/
