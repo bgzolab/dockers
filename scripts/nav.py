@@ -136,11 +136,6 @@ def split_row(line: str) -> list[str] | None:
     return [cell.strip() for cell in line[1:-1].split("|")]
 
 
-def port_from_cell(cell: str) -> int | None:
-    match = re.search(r"\d+", cell)
-    return int(match.group()) if match else None
-
-
 def name_from_cell(cell: str) -> str:
     match = re.match(r"\[([^\]]+)\]", cell)
     return (match.group(1) if match else cell).strip()
@@ -154,9 +149,9 @@ def read_rows(text: str) -> list[list[str]]:
     rows = []
     for line in match.group(1).splitlines():
         cells = split_row(line)
-        if not cells or len(cells) != 4:
+        if not cells or len(cells) != 3:
             continue
-        if cells[0].lower() == "port":
+        if cells[0].lower() == "name":
             continue
         if all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells):
             continue
@@ -190,24 +185,17 @@ def build() -> tuple[str, list[list[str]], list[str]]:
         name_cell = f"[{stack.name}]({url})" if url else f"[{stack.name}](./{stack.name}/)"
         output.append(
             [
-                f"`{port}`" if port is not None else "--",
                 name_cell,
                 desc.replace("|", r"\|"),
                 f"[↗](http://{lan}:{port})" if port is not None else "",
             ]
         )
 
-    output.sort(
-        key=lambda row: (
-            port_from_cell(row[0]) is not None,
-            port_from_cell(row[0]) or 0,
-            name_from_cell(row[1]).lower(),
-        )
-    )
+    output.sort(key=lambda row: (row[2] == "", row[2]))
 
     lines = [
-        "| Port | Name | Desc | Nav |",
-        "| ---- | ---- | ---- | ---- |",
+        "| Name | Desc | Nav |",
+        "| ---- | ---- | ---- |",
     ]
     lines += ["| " + " | ".join(row) + " |" for row in output]
     return "\n".join(lines), output, problems
@@ -232,8 +220,8 @@ def signature(rows: list[list[str]]) -> list[tuple[str, ...]]:
     return [tuple(row) for row in rows]
 
 
-def row_key(row: list[str]) -> tuple[str, int | None]:
-    return (name_from_cell(row[1]).lower(), port_from_cell(row[0]))
+def row_key(row: list[str]) -> str:
+    return name_from_cell(row[0]).lower()
 
 
 def main() -> int:
@@ -257,10 +245,10 @@ def main() -> int:
             print("navigation is out of date; run: ./scripts/nav.py", file=sys.stderr)
             current_keys = {row_key(row) for row in rows}
             wanted_keys = {row_key(row) for row in generated}
-            for item in sorted(wanted_keys - current_keys, key=str):
-                print(f"  missing: {item[0]} ({item[1]})", file=sys.stderr)
-            for item in sorted(current_keys - wanted_keys, key=str):
-                print(f"  stale:   {item[0]} ({item[1]})", file=sys.stderr)
+            for item in sorted(wanted_keys - current_keys):
+                print(f"  missing: {item}", file=sys.stderr)
+            for item in sorted(current_keys - wanted_keys):
+                print(f"  stale:   {item}", file=sys.stderr)
             if current_keys == wanted_keys:
                 print("  row content or order changed; run the generator to normalize", file=sys.stderr)
             return 1

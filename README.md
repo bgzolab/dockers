@@ -4,41 +4,41 @@
 
 <!-- BEGIN NAV -->
 
-| Port | Name | Desc | Nav |
-| ---- | ---- | ---- | ---- |
-| -- | [nvidia](https://github.com/NVIDIA/nvidia-docker) | GPU smoke test |  |
-| -- | [onedrive](https://github.com/abraunegg/onedrive) | OneDrive client for Linux |  |
-| -- | [rsstt](https://github.com/Rongronggg9/RSS-to-Telegram-Bot) | A Telegram RSS bot that cares about your reading experience |  |
-| -- | [sunshine](https://github.com/LizardByte/Sunshine) | Self-hosted game stream host for Moonlight |  |
-| -- | [telegram-to-rss](https://github.com/aigoncharov/telegram-to-rss) | Telegram channel to RSS |  |
-| -- | [timemachine](https://github.com/mbentley/docker-timemachine) | SMB Time Machine backup target for macOS |  |
-| `8001` | [alist](https://github.com/alist-org/alist) | A file list/WebDAV program that supports multiple storages, powered by Gin and Solidjs | [↗](http://192.168.31.20:8001) |
-| `8002` | [dockge](https://github.com/louislam/dockge) | A fancy, easy-to-use and reactive self-hosted docker compose.yaml stack-oriented manager | [↗](http://192.168.31.20:8002) |
-| `8003` | [fusion-rss](https://github.com/0x2E/fusion) | A lightweight, self-hosted friendly RSS aggregator and reader | [↗](http://192.168.31.20:8003) |
-| `8004` | [gitea](https://github.com/go-gitea/gitea) | Git with a cup of tea, painless self-hosted git service | [↗](http://192.168.31.20:8004) |
-| `8005` | [komga](https://github.com/gotson/komga) | Media server for comics/mangas/BDs/magazines/eBooks with API, OPDS and Kobo Sync support | [↗](http://192.168.31.20:8005) |
-| `8006` | [logseq](https://github.com/logseq/logseq) | A local-first, non-linear, outliner notebook | [↗](http://192.168.31.20:8006) |
-| `8007` | [motrix](https://github.com/agalwood/Motrix) | Download manager UI + aria2 | [↗](http://192.168.31.20:8007) |
-| `8008` | [n8n](https://github.com/n8n-io/n8n) | Workflow automation for technical people | [↗](http://192.168.31.20:8008) |
-| `8009` | [nezha](https://github.com/nezhahq/nezha) | Self-hosted server monitoring and status dashboard | [↗](http://192.168.31.20:8009) |
-| `8010` | [open-webui](https://github.com/open-webui/open-webui) | User-friendly AI interface for Ollama / OpenAI | [↗](http://192.168.31.20:8010) |
-| `8011` | [postgresql](https://hub.docker.com/_/postgres) | PostgreSQL + Adminer database playground | [↗](http://192.168.31.20:8011) |
-| `8012` | [qbittorrent](https://github.com/c0re100/qBittorrent-Enhanced-Edition) | [Unofficial] qBittorrent Enhanced, based on qBittorrent | [↗](http://192.168.31.20:8012) |
-| `8013` | [qinglong](https://github.com/whyour/qinglong) | Timed task management platform supporting Python3, JavaScript, Shell, Typescript | [↗](http://192.168.31.20:8013) |
-| `8014` | [readeck](https://codeberg.org/readeck/readeck) | A bookmark manager and read-it-later app | [↗](http://192.168.31.20:8014) |
-| `8015` | [rss-reader](https://github.com/srcrs/rss-reader) | 一个极简的RSS在线浏览工具 | [↗](http://192.168.31.20:8015) |
-| `8016` | [suwayomi](https://github.com/Suwayomi/docker-tachidesk) | A rewrite of Tachiyomi for the Desktop | [↗](http://192.168.31.20:8016) |
-| `8017` | [ttrss](https://github.com/HenryQW/Awesome-TTRSS) | A PHP and Ajax feed reader | [↗](http://192.168.31.20:8017) |
-| `8018` | [wallabag](https://github.com/wallabag/wallabag) | Self-hosted read-it-later app | [↗](http://192.168.31.20:8018) |
-| `8019` | [wewe-rss](https://github.com/cooderl/wewe-rss) | WeChat public account RSS generator | [↗](http://192.168.31.20:8019) |
-| `8020` | [windows](https://github.com/dockur/windows) | Windows 11 VM in Docker | [↗](http://192.168.31.20:8020) |
-| `8021` | [yacd](https://github.com/haishanh/yacd) | Yet Another Clash Dashboard | [↗](http://192.168.31.20:8021) |
-| `8022` | [douyin-chat-export](https://github.com/TeamBreakerr/douyin-chat-export) | Export Douyin chat history and browse it locally | [↗](http://192.168.31.20:8022) |
-| `8023` | [baidunetdisk](https://github.com/gshang2017/docker) | Baidu Netdisk desktop client with web/VNC access | [↗](http://192.168.31.20:8023) |
-| `8024` | [xunlei](https://github.com/cnk3x/xunlei) | Non-official Xunlei remote download service, extracted from the Synology package | [↗](http://192.168.31.20:8024) |
-| `8025` | [vidbee](https://github.com/nexmoe/VidBee) | Video downloader with RSS subscriptions, subtitles and local transcription | [↗](http://192.168.31.20:8025) |
-| `8026` | [rsshub](https://github.com/DIYgod/RSSHub) | Everything is RSSible | [↗](http://192.168.31.20:8026) |
-| `8096` | [jellyfin](https://github.com/jellyfin/jellyfin) | The Free Software Media System | [↗](http://192.168.31.20:8096) |
+| Name | Desc | Nav |
+| ---- | ---- | ---- |
+| [alist](https://github.com/alist-org/alist) | A file list/WebDAV program that supports multiple storages, powered by Gin and Solidjs | [↗](http://192.168.31.20:8001) |
+| [dockge](https://github.com/louislam/dockge) | A fancy, easy-to-use and reactive self-hosted docker compose.yaml stack-oriented manager | [↗](http://192.168.31.20:8002) |
+| [fusion-rss](https://github.com/0x2E/fusion) | A lightweight, self-hosted friendly RSS aggregator and reader | [↗](http://192.168.31.20:8003) |
+| [gitea](https://github.com/go-gitea/gitea) | Git with a cup of tea, painless self-hosted git service | [↗](http://192.168.31.20:8004) |
+| [komga](https://github.com/gotson/komga) | Media server for comics/mangas/BDs/magazines/eBooks with API, OPDS and Kobo Sync support | [↗](http://192.168.31.20:8005) |
+| [logseq](https://github.com/logseq/logseq) | A local-first, non-linear, outliner notebook | [↗](http://192.168.31.20:8006) |
+| [motrix](https://github.com/agalwood/Motrix) | Download manager UI + aria2 | [↗](http://192.168.31.20:8007) |
+| [n8n](https://github.com/n8n-io/n8n) | Workflow automation for technical people | [↗](http://192.168.31.20:8008) |
+| [nezha](https://github.com/nezhahq/nezha) | Self-hosted server monitoring and status dashboard | [↗](http://192.168.31.20:8009) |
+| [open-webui](https://github.com/open-webui/open-webui) | User-friendly AI interface for Ollama / OpenAI | [↗](http://192.168.31.20:8010) |
+| [postgresql](https://hub.docker.com/_/postgres) | PostgreSQL + Adminer database playground | [↗](http://192.168.31.20:8011) |
+| [qbittorrent](https://github.com/c0re100/qBittorrent-Enhanced-Edition) | [Unofficial] qBittorrent Enhanced, based on qBittorrent | [↗](http://192.168.31.20:8012) |
+| [qinglong](https://github.com/whyour/qinglong) | Timed task management platform supporting Python3, JavaScript, Shell, Typescript | [↗](http://192.168.31.20:8013) |
+| [readeck](https://codeberg.org/readeck/readeck) | A bookmark manager and read-it-later app | [↗](http://192.168.31.20:8014) |
+| [rss-reader](https://github.com/srcrs/rss-reader) | 一个极简的RSS在线浏览工具 | [↗](http://192.168.31.20:8015) |
+| [suwayomi](https://github.com/Suwayomi/docker-tachidesk) | A rewrite of Tachiyomi for the Desktop | [↗](http://192.168.31.20:8016) |
+| [ttrss](https://github.com/HenryQW/Awesome-TTRSS) | A PHP and Ajax feed reader | [↗](http://192.168.31.20:8017) |
+| [wallabag](https://github.com/wallabag/wallabag) | Self-hosted read-it-later app | [↗](http://192.168.31.20:8018) |
+| [wewe-rss](https://github.com/cooderl/wewe-rss) | WeChat public account RSS generator | [↗](http://192.168.31.20:8019) |
+| [windows](https://github.com/dockur/windows) | Windows 11 VM in Docker | [↗](http://192.168.31.20:8020) |
+| [yacd](https://github.com/haishanh/yacd) | Yet Another Clash Dashboard | [↗](http://192.168.31.20:8021) |
+| [douyin-chat-export](https://github.com/TeamBreakerr/douyin-chat-export) | Export Douyin chat history and browse it locally | [↗](http://192.168.31.20:8022) |
+| [baidunetdisk](https://github.com/gshang2017/docker) | Baidu Netdisk desktop client with web/VNC access | [↗](http://192.168.31.20:8023) |
+| [xunlei](https://github.com/cnk3x/xunlei) | Non-official Xunlei remote download service, extracted from the Synology package | [↗](http://192.168.31.20:8024) |
+| [vidbee](https://github.com/nexmoe/VidBee) | Video downloader with RSS subscriptions, subtitles and local transcription | [↗](http://192.168.31.20:8025) |
+| [rsshub](https://github.com/DIYgod/RSSHub) | Everything is RSSible | [↗](http://192.168.31.20:8026) |
+| [jellyfin](https://github.com/jellyfin/jellyfin) | The Free Software Media System | [↗](http://192.168.31.20:8096) |
+| [nvidia](https://github.com/NVIDIA/nvidia-docker) | GPU smoke test |  |
+| [onedrive](https://github.com/abraunegg/onedrive) | OneDrive client for Linux |  |
+| [rsstt](https://github.com/Rongronggg9/RSS-to-Telegram-Bot) | A Telegram RSS bot that cares about your reading experience |  |
+| [sunshine](https://github.com/LizardByte/Sunshine) | Self-hosted game stream host for Moonlight |  |
+| [telegram-to-rss](https://github.com/aigoncharov/telegram-to-rss) | Telegram channel to RSS |  |
+| [timemachine](https://github.com/mbentley/docker-timemachine) | SMB Time Machine backup target for macOS |  |
 
 <!-- END NAV -->
 
