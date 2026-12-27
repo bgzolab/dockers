@@ -112,6 +112,7 @@ windows/windows/
 # xunlei data
 xunlei/data
 xunlei/cache
+xunlei/av_titles_cache.json
 
 # vidbee
 vidbee/data
