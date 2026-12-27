@@ -32,6 +32,7 @@
 | [xunlei](https://github.com/cnk3x/xunlei) | Non-official Xunlei remote download service, extracted from the Synology package | [↗](http://192.168.31.20:8024) |
 | [vidbee](https://github.com/nexmoe/VidBee) | Video downloader with RSS subscriptions, subtitles and local transcription | [↗](http://192.168.31.20:8025) |
 | [rsshub](https://github.com/DIYgod/RSSHub) | Everything is RSSible | [↗](http://192.168.31.20:8026) |
+| [nowen-reader](https://github.com/cropflre/nowen-reader) | Self-hosted comics and novels library with web reader | [↗](http://192.168.31.20:8027) |
 | [jellyfin](https://github.com/jellyfin/jellyfin) | The Free Software Media System | [↗](http://192.168.31.20:8096) |
 | [nvidia](https://github.com/NVIDIA/nvidia-docker) | GPU smoke test |  |
 | [onedrive](https://github.com/abraunegg/onedrive) | OneDrive client for Linux |  |

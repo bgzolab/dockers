@@ -1,0 +1,23 @@
+# Self-hosted comics and novels library with web reader
+# https://github.com/cropflre/nowen-reader
+services:
+  nowen-reader:
+    image: cropflre/nowen-reader:latest
+    container_name: nowen-reader
+    restart: unless-stopped
+    ports:
+      - "8027:3000"
+    volumes:
+      - ./data:/data
+      - ./cache:/app/.cache
+      - /mnt/backup/book-library:/library
+    environment:
+      - GIN_MODE=release
+      - DATABASE_URL=/data/nowen-reader.db
+      - COMICS_DIR=/library
+      - NOVELS_DIR=/library
+      - DATA_DIR=/app/.cache
+      - PORT=3000
+      - TZ=Asia/Shanghai
+      - PUID=${PUID}
+      - PGID=${PGID}
