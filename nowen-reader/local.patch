@@ -1,0 +1,272 @@
+diff --git a/frontend/src/app/novel/[id]/page.tsx b/frontend/src/app/novel/[id]/page.tsx
+index 4f61156..cbcd196 100644
+--- a/frontend/src/app/novel/[id]/page.tsx
++++ b/frontend/src/app/novel/[id]/page.tsx
+@@ -136,8 +136,8 @@ export default function NovelReaderPage() {
+     page: currentPage,
+     totalPages: totalChapters,
+   });
+-  const handleBack = useCallback(async () => {
+-    await finishReadingActivity();
++  const handleBack = useCallback(() => {
++    void finishReadingActivity();
+     router.back("/books");
+   }, [finishReadingActivity, router]);
+ 
+@@ -381,30 +381,6 @@ export default function NovelReaderPage() {
+     return () => document.removeEventListener("fullscreenchange", onFsChange);
+   }, []);
+ 
+-  // 移动端手势返回支持：push 一个虚拟 history state，popstate 时导航回书库
+-  useEffect(() => {
+-    // 仅在没有自定义 state 时 push
+-    if (!window.history.state?.novelReader) {
+-      window.history.pushState({ novelReader: true }, "");
+-    }
+-    const handlePopState = (e: PopStateEvent) => {
+-      // 如果有面板打开，先关闭面板而不是返回
+-      if (showTOC || showSettingsPanel || showInfoPanel || showVolumeDrawer) {
+-        // 重新 push state 以保持历史栈
+-        window.history.pushState({ novelReader: true }, "");
+-        setShowTOC(false);
+-        setShowSettingsPanel(false);
+-        setShowInfoPanel(false);
+-        setShowVolumeDrawer(false);
+-        return;
+-      }
+-      // 否则返回上一页
+-      void handleBack();
+-    };
+-    window.addEventListener("popstate", handlePopState);
+-    return () => window.removeEventListener("popstate", handlePopState);
+-  }, [handleBack, showTOC, showSettingsPanel, showInfoPanel, showVolumeDrawer]);
+-
+   const handleTapCenter = useCallback(() => {
+     setToolbarVisible((v) => !v);
+   }, []);
+diff --git a/frontend/src/components/reader/SanitizedHtmlContent.tsx b/frontend/src/components/reader/SanitizedHtmlContent.tsx
+index 2a57214..5796fbb 100644
+--- a/frontend/src/components/reader/SanitizedHtmlContent.tsx
++++ b/frontend/src/components/reader/SanitizedHtmlContent.tsx
+@@ -6,10 +6,71 @@ import { safeSetHTML, trySafeSetHTMLSync } from "@/lib/sanitize-html";
+ interface SanitizedHtmlContentProps {
+   html: string;
+   className?: string;
++  highlightTexts?: string[];
+   /** Called once sanitized HTML has been committed to the DOM (sync or async). */
+   onRendered?: () => void;
+ }
+ 
++function unwrapHighlights(root: HTMLElement) {
++  root.querySelectorAll("mark[data-reader-highlight]").forEach((mark) => {
++    const parent = mark.parentNode;
++    if (!parent) return;
++    while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
++    parent.removeChild(mark);
++  });
++  root.normalize();
++}
++
++function wrapHighlights(root: HTMLElement, texts: string[]) {
++  const unique = [...new Set(texts.map((text) => text.trim()).filter(Boolean))].sort(
++    (a, b) => b.length - a.length
++  );
++  for (const text of unique) {
++    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
++      acceptNode(node) {
++        if (!node.nodeValue || !node.nodeValue.includes(text)) return NodeFilter.FILTER_REJECT;
++        const parent = node.parentElement;
++        if (parent?.closest("mark[data-reader-highlight]")) return NodeFilter.FILTER_REJECT;
++        return NodeFilter.FILTER_ACCEPT;
++      },
++    });
++    const nodes: Text[] = [];
++    let current: Node | null;
++    while ((current = walker.nextNode())) nodes.push(current as Text);
++    for (const node of nodes) {
++      const value = node.nodeValue ?? "";
++      const fragment = document.createDocumentFragment();
++      let from = 0;
++      let position: number;
++      let changed = false;
++      while ((position = value.indexOf(text, from)) >= 0) {
++        changed = true;
++        if (position > from) {
++          fragment.appendChild(document.createTextNode(value.slice(from, position)));
++        }
++        const mark = document.createElement("mark");
++        mark.dataset.readerHighlight = "true";
++        mark.style.backgroundColor = "rgba(251, 191, 36, 0.35)";
++        mark.style.color = "inherit";
++        mark.style.borderRadius = "2px";
++        mark.textContent = text;
++        fragment.appendChild(mark);
++        from = position + text.length;
++      }
++      if (!changed) continue;
++      if (from < value.length) {
++        fragment.appendChild(document.createTextNode(value.slice(from)));
++      }
++      node.parentNode?.replaceChild(fragment, node);
++    }
++  }
++}
++
++function applyHighlights(root: HTMLElement, texts: string[]) {
++  unwrapHighlights(root);
++  if (texts.length > 0) wrapHighlights(root, texts);
++}
++
+ /**
+  * Renders untrusted EPUB/MOBI HTML safely via the native Sanitizer API
+  * with a code-split DOMPurify fallback.
+@@ -17,17 +78,22 @@ interface SanitizedHtmlContentProps {
+ export default function SanitizedHtmlContent({
+   html,
+   className,
++  highlightTexts,
+   onRendered,
+ }: SanitizedHtmlContentProps) {
+   const containerRef = useRef<HTMLDivElement>(null);
+   const onRenderedRef = useRef(onRendered);
+   onRenderedRef.current = onRendered;
++  const highlightTextsRef = useRef(highlightTexts);
++  highlightTextsRef.current = highlightTexts;
++  const highlightKey = (highlightTexts ?? []).join("\u0000");
+ 
+   useLayoutEffect(() => {
+     const el = containerRef.current;
+     if (!el) return;
+ 
+     if (trySafeSetHTMLSync(el, html)) {
++      applyHighlights(el, highlightTextsRef.current ?? []);
+       onRenderedRef.current?.();
+       return;
+     }
+@@ -36,6 +102,7 @@ export default function SanitizedHtmlContent({
+     void safeSetHTML(el, html)
+       .then(() => {
+         if (!cancelled && containerRef.current === el) {
++          applyHighlights(el, highlightTextsRef.current ?? []);
+           onRenderedRef.current?.();
+         }
+       })
+@@ -51,5 +118,12 @@ export default function SanitizedHtmlContent({
+     };
+   }, [html]);
+ 
++  useLayoutEffect(() => {
++    const el = containerRef.current;
++    if (!el) return;
++    applyHighlights(el, highlightTexts ?? []);
++    // eslint-disable-next-line react-hooks/exhaustive-deps
++  }, [highlightKey]);
++
+   return <div ref={containerRef} className={className} />;
+ }
+diff --git a/frontend/src/components/reader/TextReaderView.tsx b/frontend/src/components/reader/TextReaderView.tsx
+index 2f55c4c..38d8c02 100644
+--- a/frontend/src/components/reader/TextReaderView.tsx
++++ b/frontend/src/components/reader/TextReaderView.tsx
+@@ -7,6 +7,7 @@ import { useLocale, useTranslation, pickLocaleText } from "@/lib/i18n";
+ import { useAIStatus } from "@/hooks/useAIStatus";
+ import { useAuth } from "@/lib/auth-context";
+ import { apiPath } from "@/lib/base-path";
++import { useToast } from "@/components/Toast";
+ import { idbSave, idbLoad } from "@/lib/idb-backup";
+ import { useNeuralTtsPlayer } from "@/hooks/useNeuralTtsPlayer";
+ import { fetchTtsStatus, loadWebTtsPreferences, saveWebTtsPreferences, TTS_PREFERENCES_EVENT, type TtsStatus, type WebTtsPreferences } from "@/lib/tts-api";
+@@ -123,6 +124,7 @@ export default function TextReaderView({
+     [locale]
+   );
+   const { aiConfigured } = useAIStatus();
++  const toast = useToast();
+   const { user } = useAuth();
+   const uid = user?.id ?? "anon";
+   const [content, setContent] = useState("");
+@@ -1159,6 +1161,7 @@ export default function TextReaderView({
+     setHighlightNote('');
+     setShowNoteInput(false);
+     window.getSelection()?.removeAllRanges();
++    toast.success(locale === "zh-CN" ? "已添加划线" : "Highlight added");
+     if (user?.id && comicId) {
+       void upsertHighlight(comicId, {
+         id: newHL.id,
+@@ -1170,7 +1173,7 @@ export default function TextReaderView({
+         createdAt: newHL.timestamp,
+       }).catch(() => {});
+     }
+-  }, [currentPage, chapterTitle, chapters, comicId, user?.id]);
++  }, [currentPage, chapterTitle, chapters, comicId, locale, toast, user?.id]);
+ 
+   // 删除划线标注
+   const removeHighlight = useCallback((id: string) => {
+@@ -2038,6 +2041,43 @@ export default function TextReaderView({
+   const isDark = theme.isDark;
+   const currentPadding = paddingOptions.find(p => p.value === paddingLevel) || paddingOptions[1];
+ 
++  const chapterHighlights = highlights.filter((h) => h.chapterIndex === currentPage);
++  const chapterHighlightTexts = chapterHighlights.map((h) => h.text);
++
++  const renderHighlightedLine = (line: string, lineKey: number) => {
++    const parts: React.ReactNode[] = [];
++    let rest = line;
++    let partKey = 0;
++    while (rest.length > 0) {
++      let bestPos = -1;
++      let bestText = "";
++      for (const text of chapterHighlightTexts) {
++        const needle = text.trim();
++        if (!needle) continue;
++        const pos = rest.indexOf(needle);
++        if (pos >= 0 && (bestPos === -1 || pos < bestPos || (pos === bestPos && needle.length > bestText.length))) {
++          bestPos = pos;
++          bestText = needle;
++        }
++      }
++      if (bestPos < 0) {
++        parts.push(rest);
++        break;
++      }
++      if (bestPos > 0) parts.push(rest.slice(0, bestPos));
++      parts.push(
++        <mark
++          key={`${lineKey}-${partKey++}`}
++          style={{ backgroundColor: "rgba(251, 191, 36, 0.35)", color: "inherit", borderRadius: "2px" }}
++        >
++          {rest.slice(bestPos, bestPos + bestText.length)}
++        </mark>
++      );
++      rest = rest.slice(bestPos + bestText.length);
++    }
++    return parts;
++  };
++
+   // Format text content: convert newlines to paragraphs (for plain text only)
+   const formattedContent = !isHTML
+     ? content
+@@ -2045,7 +2085,7 @@ export default function TextReaderView({
+         .filter((line) => line.trim().length > 0)
+         .map((line, i) => (
+           <p key={i} className="mb-4" style={{ textIndent: "2em" }}>
+-            {line.trim()}
++            {renderHighlightedLine(line.trim(), i)}
+           </p>
+         ))
+     : null;
+@@ -2253,6 +2293,7 @@ export default function TextReaderView({
+                     <SanitizedHtmlContent
+                       className="epub-content"
+                       html={content}
++                      highlightTexts={chapterHighlightTexts}
+                       onRendered={handleHtmlRendered}
+                     />
+                   </>
+@@ -2519,6 +2560,7 @@ export default function TextReaderView({
+                     <SanitizedHtmlContent
+                       className="epub-content"
+                       html={content}
++                      highlightTexts={chapterHighlightTexts}
+                       onRendered={handleHtmlRendered}
+                     />
+                   </>

@@ -2,7 +2,8 @@
 # https://github.com/cropflre/nowen-reader
 services:
   nowen-reader:
-    image: cropflre/nowen-reader:latest
+    # Local build of upstream main + local.patch (fixes browser back nav and inline highlight feedback)
+    image: nowen-reader:local
     container_name: nowen-reader
     restart: unless-stopped
     ports:
