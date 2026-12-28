@@ -1,0 +1,20 @@
+# Open-source ebook reader web service with OPDS and AI assistant support
+# https://github.com/koodo-reader/koodo-reader
+services:
+  koodo-reader:
+    image: ghcr.io/koodo-reader/koodo-reader:master
+    container_name: koodo-reader
+    restart: unless-stopped
+    ports:
+      - "8029:80"
+      - "8030:8080"
+    volumes:
+      - ./data/uploads:/app/uploads
+      - /mnt/backup/book-library:/library:ro
+    environment:
+      - ENABLE_HTTP_SERVER=true
+      - ENABLE_OPDS=true
+      - ENABLE_KOREADER_SERVER=false
+      - SERVER_USERNAME=${KOODO_SERVER_USERNAME}
+      - SERVER_PASSWORD=${KOODO_SERVER_PASSWORD}
+      - ALLOWED_ORIGINS=http://${LAN}:8029

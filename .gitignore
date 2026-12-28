@@ -117,6 +117,9 @@ xunlei/av_titles_cache.json
 # vidbee
 vidbee/data
 
+# koodo-reader
+koodo-reader/data
+
 # nowen-reader
 nowen-reader/data
 nowen-reader/cache
