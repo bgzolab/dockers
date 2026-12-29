@@ -237,6 +237,30 @@ git config core.hooksPath .githooks
 
 The hook scans staged additions and blocks likely secrets. Use `git commit --no-verify` only when you are sure it is a false positive.
 
+## 碎碎念
+
+### 关于读书
+
+看了很多[^discuss-book-reading]，其实都不满意，有几类：
+
+1. 只做桌面端，不做 Web 端，或者 Web 端就是残废的，比如 [TortoTech](https://github.com/TortoTech)，[koodo-reader](https://github.com/koodo-reader/koodo-reader)
+2. 做到很难用，比如：[Calibre-Web](https://github.com/janeczku/calibre-web), [komga](https://github.com/gotson/komga) 支持的书籍太少
+
+[^discuss-book-reading]: https://v2ex.com/t/1055579, https://v2ex.com/t/908028
+
+正在用：
+
+- https://github.com/cropflre/nowen-reader
+
+待测试的有：
+
+- https://github.com/Kareadita/Kavita
+
+放弃的有：
+
+- [readest](https://github.com/readest/readest)：自建 Docker 后端只是个同步/对象存储，Web 端仍然把整本书下载到浏览器 IndexedDB 再用 WASM 解析，手机上卡得要死；官方原生 App 又不支持接自建实例（只认官方账号），想用还得自己编译或换 fork。架构太拧巴，弃。
+
+
 ## Similar repositories
 
 1. https://github.com/awesome-selfhosted/awesome-selfhosted
