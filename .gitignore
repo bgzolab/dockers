@@ -123,3 +123,6 @@ koodo-reader/data
 # nowen-reader
 nowen-reader/data
 nowen-reader/cache
+
+# calibre-web
+calibre-web/data

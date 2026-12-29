@@ -1,0 +1,16 @@
+# Web app for browsing, reading and downloading eBooks using a Calibre database
+# https://github.com/janeczku/calibre-web
+services:
+  calibre-web:
+    image: lscr.io/linuxserver/calibre-web:latest
+    container_name: calibre-web
+    restart: unless-stopped
+    ports:
+      - "8031:8083"
+    volumes:
+      - ./data:/config
+      - /mnt/backup/book-library:/books:ro
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=Asia/Shanghai
