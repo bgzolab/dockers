@@ -126,3 +126,7 @@ nowen-reader/cache
 
 # calibre-web
 calibre-web/data
+
+# readest
+readest/data
+readest/volumes
