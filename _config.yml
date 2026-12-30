@@ -56,6 +56,7 @@ exclude:
   - douyin-chat-export/
   - jellyfin/
   - koodo-reader/
+  - kikoeru/
   - komga/
   - logseq/
   - nowen-reader/

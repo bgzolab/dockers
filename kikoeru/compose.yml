@@ -1,0 +1,17 @@
+# Self-hosted web media server for DLsite voice works
+# https://github.com/Number178/kikoeru-express
+services:
+  kikoeru:
+    image: number17/kikoeru:latest
+    container_name: kikoeru
+    restart: unless-stopped
+    ports:
+      - "8036:8888"
+    volumes:
+      - ./data/sqlite:/usr/src/kikoeru/sqlite
+      - ./data/covers:/usr/src/kikoeru/covers
+      - ./data/config:/usr/src/kikoeru/config
+      - /mnt/hdd4t/nsfw/voices:/usr/src/kikoeru/VoiceWork
+    environment:
+      - TZ=${GENERIC_TIMEZONE}
+    user: "${PUID}:${PGID}"
